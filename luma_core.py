@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quicko core logic (no GUI): tool lookup, presets, command building and output parsing."""
+"""Luma core logic (no GUI): tool lookup, presets, command building and output parsing."""
 import re
 import shutil
 import subprocess

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Quicko - a small desktop app to mirror an Android phone to a laptop.
+"""Luma - a small desktop app to mirror an Android phone to a laptop.
 
-Quicko is a friendly front-end for scrcpy + adb (both open source). It handles
+Luma is a friendly front-end for scrcpy + adb (both open source). It handles
 the fiddly parts: finding the phone, switching USB -> Wi-Fi, and picking
 quality presets (up to 4K) so you don't have to remember command-line flags.
 """
@@ -9,14 +9,14 @@ import subprocess
 import tkinter as tk
 from tkinter import ttk
 
-from quicko_core import (PRESETS, build_scrcpy_cmd, find_tool, parse_devices,
-                         parse_phone_ip, run)
+from luma_core import (PRESETS, build_scrcpy_cmd, find_tool, parse_devices,
+                       parse_phone_ip, run)
 
 
-class QuickoApp(tk.Tk):
+class LumaApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Quicko - phone to laptop mirroring")
+        self.title("Luma - phone to laptop mirroring")
         self.geometry("560x520")
         self.adb = find_tool("adb")
         self.scrcpy = find_tool("scrcpy")
@@ -26,7 +26,7 @@ class QuickoApp(tk.Tk):
 
     def _build_ui(self):
         pad = {"padx": 10, "pady": 4}
-        ttk.Label(self, text="Quicko", font=("Segoe UI", 20, "bold")).pack(anchor="w", **pad)
+        ttk.Label(self, text="Luma", font=("Segoe UI", 20, "bold")).pack(anchor="w", **pad)
 
         row = ttk.Frame(self); row.pack(fill="x", **pad)
         ttk.Label(row, text="Phone").pack(side="left")
@@ -123,4 +123,4 @@ class QuickoApp(tk.Tk):
 
 
 if __name__ == "__main__":
-    QuickoApp().mainloop()
+    LumaApp().mainloop()

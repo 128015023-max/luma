@@ -1,8 +1,8 @@
 import unittest
-from quicko_core import PRESETS, build_scrcpy_cmd, parse_devices, parse_phone_ip
+from luma_core import PRESETS, build_scrcpy_cmd, parse_devices, parse_phone_ip
 
 
-class QuickoTests(unittest.TestCase):
+class LumaTests(unittest.TestCase):
     def test_parse_devices(self):
         out = "List of devices attached\nABC123\tdevice\n192.168.1.5:5555\toffline\n"
         self.assertEqual(parse_devices(out), [("ABC123", "device"), ("192.168.1.5:5555", "offline")])
